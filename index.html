@@ -19,17 +19,25 @@
  @keyframes r{to{transform:rotate(360deg)}}
  iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;background:#fff;opacity:0;transition:opacity .25s}
  iframe.on{opacity:1}
+ .cover{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+ .shot .cover{display:block}
+ .shot .ld,.shot iframe{display:none}
 </style>
 </head>
 <body>
 <div class="ld" aria-live="polite"><i></i><b>선택과목 시뮬레이터</b><span>불러오는 중이에요…</span></div>
+<img class="cover" src="thumb.png" loading="lazy" alt="선택과목 시뮬레이터 - 수강신청 전에 미리 골라 보면 모자란 학점을 바로 알려 줘요">
 <iframe id="app" title="선택과목 시뮬레이터" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
 <script>
  // 화면은 학교 구글 운영 시트에서 만들어져요. 이 페이지는 그 화면을 꽉 차게 보여 주기만 해요.
  var APP = "https://script.google.com/macros/s/AKfycbyKvCpmDet4vXzT035xPke7AKM2OXEtGt4sGt0bskBEVKjQshyyVx6VIB3LhR4ZX1MJ/exec";
  var f = document.getElementById("app");
- f.addEventListener("load", function(){ f.classList.add("on"); });
- f.src = APP + location.search;
+ // 갤러리 썸네일을 찍는 캡처 프로그램에는 표지 그림만 보여 줘요. 사람에게는 바로 시뮬레이터가 열려요.
+ if (/mShots|HeadlessChrome/i.test(navigator.userAgent)) document.body.className = "shot";
+ else {
+  f.addEventListener("load", function(){ f.classList.add("on"); });
+  f.src = APP + location.search;
+ }
 </script>
 </body>
 </html>
