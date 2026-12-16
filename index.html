@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>선택과목 시뮬레이터 · 인천남고</title>
+<meta name="description" content="수요조사 전에 선택과목을 미리 골라 보고, 학점·필수 이수·등급 여부를 점검한 뒤 수요조사 폼으로 제출해요.">
+<meta property="og:title" content="선택과목 시뮬레이터 · 인천남고">
+<meta property="og:description" content="수요조사 전에 미리 골라 보고, 점검하고, 폼으로 제출까지">
+<meta property="og:image" content="https://taehocup-art.github.io/subject-simulator/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3d3fd9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233d3fd9'/%3E%3Cpath d='M18 34l9 9 19-21' stroke='white' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+ html,body{margin:0;height:100%;background:#3d3fd9;overflow:hidden}
+ .ld{position:fixed;inset:0;display:grid;place-content:center;gap:14px;text-align:center;color:#fff;font:600 18px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+ .ld b{font-size:26px}
+ .ld i{width:34px;height:34px;margin:0 auto;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:r 1s linear infinite}
+ @keyframes r{to{transform:rotate(360deg)}}
+ iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;background:#fff;opacity:0;transition:opacity .25s}
+ iframe.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="ld" aria-live="polite"><i></i><b>선택과목 시뮬레이터</b><span>불러오는 중이에요…</span></div>
+<iframe id="app" title="선택과목 시뮬레이터" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<script>
+ // 화면은 학교 구글 운영 시트에서 만들어져요. 이 페이지는 그 화면을 꽉 차게 보여 주기만 해요.
+ var APP = "https://script.google.com/macros/s/AKfycbyKvCpmDet4vXzT035xPke7AKM2OXEtGt4sGt0bskBEVKjQshyyVx6VIB3LhR4ZX1MJ/exec";
+ var f = document.getElementById("app");
+ f.addEventListener("load", function(){ f.classList.add("on"); });
+ f.src = APP + location.search;
+</script>
+</body>
+</html>
